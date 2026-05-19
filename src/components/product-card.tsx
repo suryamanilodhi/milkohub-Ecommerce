@@ -1,13 +1,18 @@
 "use client";
 
 import Link from "next/link";
+
 import { motion } from "framer-motion";
+
+import { useDispatch } from "react-redux";
+
+import { addToCart } from "@/redux/features/cart-slice";
 
 type ProductCardProps = {
   id: number;
   name: string;
   price: number;
-  image: string;
+ image: string;
 };
 
 export default function ProductCard({
@@ -16,6 +21,9 @@ export default function ProductCard({
   price,
   image,
 }: ProductCardProps) {
+
+  const dispatch = useDispatch();
+
   return (
 
     <Link href={`/products/${id}`}>
@@ -52,7 +60,22 @@ export default function ProductCard({
               ₹{price}
             </p>
 
-            <button className="rounded-full bg-green-500 px-5 py-2 font-medium text-black transition hover:bg-green-400">
+            <button
+              onClick={(e) => {
+
+                e.preventDefault();
+
+                dispatch(
+                  addToCart({
+                    id,
+                    name,
+                    price,
+                    image,
+                  })
+                );
+              }}
+              className="rounded-full bg-green-500 px-5 py-2 font-medium text-black transition hover:bg-green-400"
+            >
               Add
             </button>
 
