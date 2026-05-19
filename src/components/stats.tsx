@@ -1,46 +1,53 @@
-const stats = [
-  {
-    number: "10K+",
-    label: "Happy Customers",
-  },
-
-  {
-    number: "500+",
-    label: "Trusted Dairy Farms",
-  },
-
-  {
-    number: "24/7",
-    label: "Fast Delivery",
-  },
-
-  {
-    number: "100%",
-    label: "Organic Products",
-  },
-];
-
 export default function Stats() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-24">
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+  const stats = [
+
+    {
+      value: "10K+",
+      label: "Happy Customers",
+    },
+
+    {
+      value: "500+",
+      label: "Daily Deliveries",
+    },
+
+    {
+      value: "50+",
+      label: "Farm Partners",
+    },
+
+    {
+      value: "24/7",
+      label: "Customer Support",
+    },
+
+  ];
+
+  return (
+
+    <section className="border-y border-white/10 bg-zinc-950 py-24">
+
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 text-center md:grid-cols-2 lg:grid-cols-4">
 
         {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-3xl border border-white/10 bg-zinc-900 p-10 text-center"
-          >
 
-            <h2 className="text-5xl font-bold tracking-tight text-green-400">
-              {stat.number}
+          <div key={stat.label}>
+
+            <h2 className="text-5xl font-bold text-green-400">
+
+              {stat.value}
+
             </h2>
 
             <p className="mt-4 text-zinc-400">
+
               {stat.label}
+
             </p>
 
           </div>
+
         ))}
 
       </div>

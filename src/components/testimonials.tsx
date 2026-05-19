@@ -1,56 +1,69 @@
-const testimonials = [
-  {
-    name: "Rohit Sharma",
-    review:
-      "MilkoHub delivers the freshest dairy products. The quality is amazing.",
-  },
-
-  {
-    name: "Priya Verma",
-    review:
-      "Best dairy ecommerce platform I have used. Super fast delivery.",
-  },
-
-  {
-    name: "Aman Patel",
-    review:
-      "Organic products and premium service. Highly recommended.",
-  },
-];
-
 export default function Testimonials() {
+
+  const reviews = [
+
+    {
+      name: "Aman Sharma",
+      text: "Best dairy ecommerce platform I have used.",
+    },
+
+    {
+      name: "Priya Verma",
+      text: "Fresh products and super fast delivery.",
+    },
+
+    {
+      name: "Rohit Patel",
+      text: "UI feels premium and products are amazing.",
+    },
+
+  ];
+
   return (
+
     <section className="mx-auto max-w-7xl px-6 py-24">
 
-      <div className="mb-14 text-center">
+      <div className="mb-16 text-center">
 
         <p className="text-green-400">
           Testimonials
         </p>
 
-        <h2 className="mt-2 text-5xl font-bold tracking-tight">
+        <h2 className="mt-4 text-5xl font-bold tracking-tight">
+
           What Customers Say
+
         </h2>
 
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-8 lg:grid-cols-3">
 
-        {testimonials.map((item) => (
+        {reviews.map((review) => (
+
           <div
-            key={item.name}
+            key={review.name}
             className="rounded-3xl border border-white/10 bg-zinc-900 p-8"
           >
 
-            <p className="leading-relaxed text-zinc-400">
-              "{item.review}"
+            <p className="leading-relaxed text-zinc-300">
+
+              "{review.text}"
+
             </p>
 
-            <h3 className="mt-6 text-xl font-semibold">
-              {item.name}
-            </h3>
+            <div className="mt-8">
+
+              <h3 className="text-xl font-semibold">
+
+                {review.name}
+
+              </h3>
+
+            </div>
 
           </div>
+
         ))}
 
       </div>

@@ -10,12 +10,19 @@ import { RootState } from "@/redux/store";
 
 import AuthModal from "./auth-modal";
 
+import { useRouter } from "next/navigation";
+
 export default function Navbar() {
+
+  const router = useRouter();
 
   const [open, setOpen] = useState(false);
 
   const [authOpen, setAuthOpen] =
     useState(false);
+
+  const [search, setSearch] =
+    useState("");
 
   const cartItems = useSelector(
     (state: RootState) => state.cart.items
@@ -27,11 +34,20 @@ export default function Navbar() {
     0
   );
 
+  const handleSearch = () => {
+
+    if (!search.trim()) return;
+
+    router.push(
+      `/search?q=${search}`
+    );
+
+    setSearch("");
+  };
+
   return (
 
     <>
-
-      {/* Navbar */}
 
       <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
 
@@ -41,79 +57,109 @@ export default function Navbar() {
 
           <Link
             href="/"
-            className="text-2xl font-bold tracking-tight text-green-400"
+            className="text-3xl font-bold tracking-tight text-green-400"
           >
             MilkoHub
           </Link>
 
           {/* Desktop Menu */}
 
-          <div className="hidden items-center gap-8 text-sm text-zinc-300 md:flex">
+          <div className="hidden items-center gap-8 md:flex">
 
             <Link
               href="/"
-              className="transition hover:text-white"
+              className="text-sm text-zinc-300 transition hover:text-white"
             >
               Home
             </Link>
 
             <Link
               href="/products"
-              className="transition hover:text-white"
+              className="text-sm text-zinc-300 transition hover:text-white"
             >
               Products
             </Link>
 
             <Link
               href="/about"
-              className="transition hover:text-white"
+              className="text-sm text-zinc-300 transition hover:text-white"
             >
               About
             </Link>
 
             <Link
               href="/contact"
-              className="transition hover:text-white"
+              className="text-sm text-zinc-300 transition hover:text-white"
             >
               Contact
             </Link>
-
-            {/* Login Button */}
-
-            <button
-              onClick={() =>
-                setAuthOpen(true)
-              }
-              className="rounded-full border border-white/10 px-5 py-2 text-sm transition hover:bg-white/10"
-            >
-              Login
-            </button>
 
           </div>
 
           {/* Right Side */}
 
-          <div className="flex items-center gap-4">
+          <div className="hidden items-center gap-4 md:flex">
 
-            {/* Desktop Cart */}
+            {/* Search */}
+
+            <div className="flex items-center gap-3 rounded-full border border-white/10 bg-zinc-900 px-4 py-2">
+
+              <input
+                type="text"
+                placeholder="Search dairy products..."
+                value={search}
+                onChange={(e) =>
+                  setSearch(e.target.value)
+                }
+                onKeyDown={(e) => {
+
+                  if (e.key === "Enter") {
+
+                    handleSearch();
+                  }
+                }}
+                className="w-44 bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
+              />
+
+              <button
+                onClick={handleSearch}
+                className="text-sm font-medium text-green-400 transition hover:text-green-300"
+              >
+                Search
+              </button>
+
+            </div>
+
+            {/* Login */}
+
+            <button
+              onClick={() =>
+                setAuthOpen(true)
+              }
+              className="rounded-full border border-white/10 px-5 py-2 text-sm text-white transition hover:bg-white/10"
+            >
+              Login
+            </button>
+
+            {/* Cart */}
 
             <Link
               href="/cart"
-              className="hidden rounded-full bg-green-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-green-400 md:block"
+              className="rounded-full bg-green-500 px-5 py-2 text-sm font-semibold text-black transition hover:bg-green-400"
             >
               Cart ({totalItems})
             </Link>
 
-            {/* Mobile Menu Button */}
-
-            <button
-              onClick={() => setOpen(!open)}
-              className="text-3xl text-white md:hidden"
-            >
-              ☰
-            </button>
-
           </div>
+
+          {/* Mobile Button */}
+
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-3xl text-white md:hidden"
+          >
+            ☰
+          </button>
 
         </div>
 
@@ -123,36 +169,67 @@ export default function Navbar() {
 
           <div className="border-t border-white/10 bg-black md:hidden">
 
-            <div className="flex flex-col gap-6 px-6 py-6 text-zinc-300">
+            <div className="flex flex-col gap-5 px-6 py-6">
 
-              <Link href="/">
+              {/* Mobile Search */}
+
+              <div className="flex items-center gap-3 rounded-full border border-white/10 bg-zinc-900 px-4 py-3">
+
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  value={search}
+                  onChange={(e) =>
+                    setSearch(e.target.value)
+                  }
+                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-zinc-500"
+                />
+
+                <button
+                  onClick={handleSearch}
+                  className="text-green-400"
+                >
+                  Search
+                </button>
+
+              </div>
+
+              <Link
+                href="/"
+                className="text-zinc-300"
+              >
                 Home
               </Link>
 
-              <Link href="/products">
+              <Link
+                href="/products"
+                className="text-zinc-300"
+              >
                 Products
               </Link>
 
-              <Link href="/about">
+              <Link
+                href="/about"
+                className="text-zinc-300"
+              >
                 About
               </Link>
 
-              <Link href="/contact">
+              <Link
+                href="/contact"
+                className="text-zinc-300"
+              >
                 Contact
               </Link>
-
-              {/* Mobile Login */}
 
               <button
                 onClick={() =>
                   setAuthOpen(true)
                 }
-                className="w-fit rounded-full border border-white/10 px-5 py-2 text-sm transition hover:bg-white/10"
+                className="w-fit rounded-full border border-white/10 px-5 py-2 text-sm text-white transition hover:bg-white/10"
               >
                 Login
               </button>
-
-              {/* Mobile Cart */}
 
               <Link
                 href="/cart"
