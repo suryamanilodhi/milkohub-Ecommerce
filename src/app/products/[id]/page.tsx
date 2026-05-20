@@ -1,14 +1,10 @@
-"use client";
-
 import Image from "next/image";
 
 import { notFound } from "next/navigation";
 
-import { useDispatch } from "react-redux";
-
 import { products } from "@/data/products";
 
-import { addToCart } from "@/redux/features/cart-slice";
+import AddToCartButton from "@/components/add-to-cart-button";
 
 type Props = {
   params: Promise<{
@@ -22,8 +18,6 @@ export default async function ProductDetailsPage({
 
   const { id } = await params;
 
-  const dispatch = useDispatch();
-
   const product = products.find(
     (item) =>
       item.id === Number(id)
@@ -31,7 +25,7 @@ export default async function ProductDetailsPage({
 
   if (!product) {
 
-    return notFound();
+    notFound();
 
   }
 
@@ -59,21 +53,15 @@ export default async function ProductDetailsPage({
 
         <div>
 
-          {/* Category */}
-
           <p className="text-green-400">
             {product.category}
           </p>
-
-          {/* Title */}
 
           <h1 className="mt-4 text-5xl font-bold tracking-tight md:text-6xl">
 
             {product.name}
 
           </h1>
-
-          {/* Description */}
 
           <p className="mt-8 text-lg leading-relaxed text-zinc-400">
 
@@ -83,8 +71,6 @@ export default async function ProductDetailsPage({
             nutrition and freshness.
 
           </p>
-
-          {/* Price */}
 
           <div className="mt-10 flex items-center gap-6">
 
@@ -101,8 +87,6 @@ export default async function ProductDetailsPage({
             </span>
 
           </div>
-
-          {/* Features */}
 
           <div className="mt-12 grid gap-5">
 
@@ -126,28 +110,14 @@ export default async function ProductDetailsPage({
 
           </div>
 
-          {/* Buttons */}
-
           <div className="mt-12 flex flex-wrap gap-5">
 
-            <button
-              onClick={() =>
-                dispatch(
-                  addToCart({
-                    id: product.id,
-                    name: product.name,
-                    price: product.price,
-                    image: product.image,
-                    quantity: 1,
-                  })
-                )
-              }
-              className="rounded-full bg-green-500 px-10 py-4 font-semibold text-black transition hover:bg-green-400"
-            >
-
-              Add To Cart
-
-            </button>
+            <AddToCartButton
+              id={product.id}
+              name={product.name}
+              price={product.price}
+              image={product.image}
+            />
 
             <button className="rounded-full border border-white/10 px-10 py-4 font-semibold transition hover:bg-white/10">
 
@@ -157,48 +127,11 @@ export default async function ProductDetailsPage({
 
           </div>
 
-          {/* Nutrition */}
-
-          <div className="mt-16">
-
-            <h2 className="text-3xl font-bold">
-              Nutrition Information
-            </h2>
-
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
-
-              <div className="rounded-2xl border border-white/10 bg-zinc-900 p-5">
-
-                Protein: 12g
-
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-zinc-900 p-5">
-
-                Calcium: 40%
-
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-zinc-900 p-5">
-
-                Fat: 8g
-
-              </div>
-
-              <div className="rounded-2xl border border-white/10 bg-zinc-900 p-5">
-
-                Vitamins: A, D, B12
-
-              </div>
-
-            </div>
-
-          </div>
-
         </div>
 
       </div>
 
     </main>
+
   );
 }
