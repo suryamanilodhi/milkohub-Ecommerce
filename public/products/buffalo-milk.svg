@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#0a0a0a"/>
+  <rect x="70" y="70" width="500" height="340" rx="18" fill="#f4f4f5"/>
+  <rect x="238" y="110" width="164" height="240" rx="24" fill="#ffffff"/>
+  <path d="M266 110h108l-20-48h-68z" fill="#d4d4d8"/>
+  <path d="M238 220h164v130H238z" fill="#e4e4e7"/>
+  <path d="M272 166c22-24 74-24 96 0-18 10-25 22-48 22s-30-12-48-22z" fill="#18181b"/>
+  <circle cx="292" cy="152" r="8" fill="#18181b"/>
+  <circle cx="348" cy="152" r="8" fill="#18181b"/>
+  <text x="320" y="394" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#18181b">Buffalo Milk</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#08110d"/>
+  <rect x="72" y="76" width="496" height="328" rx="18" fill="#ecfdf5"/>
+  <ellipse cx="320" cy="184" rx="142" ry="42" fill="#d1fae5"/>
+  <path d="M178 184h284l-32 134c-8 34-37 58-72 58h-76c-35 0-64-24-72-58z" fill="#ffffff"/>
+  <ellipse cx="320" cy="184" rx="118" ry="28" fill="#f9fafb"/>
+  <circle cx="282" cy="176" r="8" fill="#bbf7d0"/>
+  <circle cx="344" cy="188" r="10" fill="#bbf7d0"/>
+  <circle cx="386" cy="174" r="6" fill="#bbf7d0"/>
+  <text x="320" y="380" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#064e3b">Farm Fresh Curd</text>
+</svg>

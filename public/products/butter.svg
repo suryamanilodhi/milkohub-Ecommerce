@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#11110a"/>
+  <rect x="74" y="78" width="492" height="324" rx="18" fill="#fefce8"/>
+  <path d="M174 288l220-92 76 52-220 92z" fill="#facc15"/>
+  <path d="M174 230l220-92 76 52-220 92z" fill="#fde047"/>
+  <path d="M174 230v58l76 52v-58z" fill="#eab308"/>
+  <path d="M470 190v58l-220 92v-58z" fill="#facc15"/>
+  <text x="320" y="380" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#713f12">Organic Butter</text>
+</svg>

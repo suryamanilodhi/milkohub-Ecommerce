@@ -7,16 +7,125 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum UserRole {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PACKED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
 model User {
-
-  id        Int      @id @default(autoincrement())
-
+  id        Int       @id @default(autoincrement())
   name      String
-
-  email     String   @unique
-
+  email     String    @unique
   password  String
+  role      UserRole  @default(CUSTOMER)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
 
-  createdAt DateTime @default(now())
+  vendorProfile VendorProfile?
+  orders        Order[]
+  notifications Notification[]
+}
 
+model VendorProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  farmName    String
+  city        String
+  phone       String
+  description String?
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products Product[]
+  orderItems OrderItem[]
+}
+
+model Product {
+  id          Int           @id @default(autoincrement())
+  vendorId    Int
+  name        String
+  slug        String        @unique
+  category    String
+  price       Int
+  unit        String
+  stock       Int           @default(0)
+  image       String
+  description String
+  status      ProductStatus @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  vendor     VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  customerId    Int
+  status        OrderStatus @default(PENDING)
+  paymentStatus String      @default("PENDING")
+  subtotal      Int
+  deliveryFee   Int
+  tax           Int
+  total         Int
+  customerName  String
+  phone         String
+  address       String
+  city          String
+  pincode       String
+  paymentMethod String
+  razorpayOrderId String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  customer User        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items    OrderItem[]
+}
+
+model OrderItem {
+  id        Int @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  vendorId  Int
+  quantity  Int
+  price     Int
+  total     Int
+
+  order   Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product        @relation(fields: [productId], references: [id])
+  vendor  VendorProfile @relation(fields: [vendorId], references: [id])
+}
+
+model Notification {
+  id        Int       @id @default(autoincrement())
+  userId    Int?
+  audience  UserRole?
+  type      String
+  title     String
+  message   String
+  read      Boolean   @default(false)
+  metadata  Json?
+  createdAt DateTime  @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

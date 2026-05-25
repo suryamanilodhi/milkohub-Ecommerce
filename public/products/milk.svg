@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#0b0f0c"/>
+  <rect x="70" y="70" width="500" height="340" rx="18" fill="#e8fff1"/>
+  <path d="M128 360c92-84 159-84 251 0s145 51 193 4v46H70v-54c20 12 39 16 58 4z" fill="#22c55e"/>
+  <rect x="252" y="92" width="136" height="252" rx="18" fill="#ffffff"/>
+  <path d="M274 92h92l-18-40h-56z" fill="#bbf7d0"/>
+  <rect x="282" y="152" width="76" height="96" rx="12" fill="#dcfce7"/>
+  <circle cx="320" cy="202" r="26" fill="#22c55e"/>
+  <text x="320" y="394" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#052e16">Organic Cow Milk</text>
+</svg>

@@ -6,6 +6,8 @@ import { addToCart } from "@/redux/features/cart-slice";
 
 type Props = {
   id: number;
+  vendorId: number;
+  vendorName: string;
   name: string;
   price: number;
   image: string;
@@ -13,6 +15,8 @@ type Props = {
 
 export default function AddToCartButton({
   id,
+  vendorId,
+  vendorName,
   name,
   price,
   image,
@@ -27,10 +31,11 @@ export default function AddToCartButton({
         dispatch(
           addToCart({
             id,
+            vendorId,
+            vendorName,
             name,
             price,
             image,
-            quantity: 1,
           })
         )
       }

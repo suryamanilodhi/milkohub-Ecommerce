@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lactora
 
-## Getting Started
+Smart Dairy Commerce Platform.
 
-First, run the development server:
+Lactora is a full-stack dairy ecommerce marketplace for customers, vendors, and admins. It helps buyers discover fresh dairy, sellers manage catalogues and orders, and admins operate the marketplace from one clean platform. The frontend is built with Next.js, React, Redux Toolkit, Tailwind CSS, and Framer Motion. The backend is an Express API using Prisma and PostgreSQL.
+
+## Features
+
+- Customer product browsing, search, cart, checkout, COD, and Razorpay flow.
+- Vendor registration, dashboard, inventory upload, stock tracking, and order visibility.
+- Admin dashboard for marketplace metrics, vendors, products, orders, and notifications.
+- Authentication with JWT, role guards, order notifications, and optional SMTP email.
+
+## Setup
+
+Install frontend dependencies:
+
+```bash
+npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd backend
+npm install
+```
+
+Create backend environment values:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Update `backend/.env` with local PostgreSQL, JWT, admin, mail, and payment settings.
+
+For real order emails, configure SMTP in `backend/.env`. With Gmail, enable 2-Step
+Verification, create an App Password, then use:
+
+```env
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER="your-email@gmail.com"
+SMTP_PASS="your-16-character-google-app-password"
+SMTP_FROM="Lactora <your-email@gmail.com>"
+```
+
+Test email delivery after filling those values:
+
+```bash
+cd backend
+npm run mail:test -- your-email@gmail.com
+```
+
+## Development
+
+Run the frontend:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run the backend in another terminal:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The frontend defaults to `http://localhost:3000` and the backend defaults to `http://localhost:5000`.
 
-## Learn More
+## Verification
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+cd backend
+npx tsc --noEmit
+```

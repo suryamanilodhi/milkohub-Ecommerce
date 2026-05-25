@@ -1,42 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import ProductCard from "@/components/product-card";
+import { ApiProduct, fetchProducts } from "@/lib/api";
 
-import { products } from "@/data/products";
+const categories = [
+  "All",
+  "Milk",
+  "Ghee",
+  "Paneer",
+  "Curd",
+  "Butter",
+];
 
-export default function ProductsPage() {
-
+function ProductsContent() {
   const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+  const vendorId = Number(searchParams.get("vendor") || 0);
+  const categoryFromUrl = searchParams.get("category") || "All";
+  const initialCategory = categories.includes(categoryFromUrl)
+    ? categoryFromUrl
+    : "All";
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [products, setProducts] = useState<ApiProduct[]>([]);
+  const [status, setStatus] = useState("Loading products...");
 
-  const [selectedCategory, setSelectedCategory] =
-    useState("All");
+  useEffect(() => {
+    let cancelled = false;
 
-  const categories = [
-    "All",
-    "Milk",
-    "Ghee",
-    "Paneer",
-    "Curd",
-  ];
+    const timeout = window.setTimeout(() => {
+      setStatus("Loading products...");
 
-  const filteredProducts = products.filter(
-    (product) => {
+      fetchProducts({
+        search,
+        category: selectedCategory,
+        vendorId: vendorId || undefined,
+      })
+        .then((data) => {
+          if (cancelled) return;
 
-      const matchSearch =
-        product.name
-          .toLowerCase()
-          .includes(search.toLowerCase());
+          setProducts(data.products);
+          setStatus("");
+        })
+        .catch(() => {
+          if (cancelled) return;
 
-      const matchCategory =
-        selectedCategory === "All"
-          ? true
-          : product.category === selectedCategory;
+          setProducts([]);
+          setStatus("Backend is not reachable. Start the backend server first.");
+        });
+    }, 0);
 
-      return matchSearch && matchCategory;
-    }
-  );
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [search, selectedCategory, vendorId]);
 
   return (
 
@@ -46,7 +66,8 @@ export default function ProductsPage() {
 
         {/* Heading */}
 
-        <div className="mb-14">
+        <div className="mb-14 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-end">
+          <div>
 
           <p className="text-green-400">
             Premium Dairy Collection
@@ -63,6 +84,14 @@ export default function ProductsPage() {
             directly from trusted farms.
 
           </p>
+          </div>
+
+          <div className="rounded-lg border border-white/10 bg-zinc-900 p-5">
+            <p className="text-sm text-zinc-400">Marketplace assurance</p>
+            <p className="mt-2 text-2xl font-semibold">
+              Verified sellers, clear units, live stock, and secure checkout.
+            </p>
+          </div>
 
         </div>
 
@@ -116,22 +145,46 @@ export default function ProductsPage() {
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
 
-          {filteredProducts.map((product) => (
+          {status ? (
+            <div className="rounded-lg border border-white/10 bg-zinc-900 p-8 sm:col-span-2">
+              <p className="text-zinc-300">{status}</p>
+            </div>
+          ) : products.length === 0 ? (
+            <div className="rounded-lg border border-white/10 bg-zinc-900 p-8 sm:col-span-2">
+              <h2 className="text-2xl font-semibold">No products found</h2>
+              <p className="mt-3 text-zinc-400">
+                New vendor and admin uploads will appear here.
+              </p>
+            </div>
+          ) : (
+            products.map((product) => (
 
             <ProductCard
               key={product.id}
               id={product.id}
+              vendorId={product.vendorId}
+              vendorName={product.vendor.farmName}
               name={product.name}
               price={product.price}
               image={product.image}
+              unit={product.unit}
             />
 
-          ))}
+            ))
+          )}
 
         </div>
 
       </div>
 
     </main>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-black px-6 py-20 text-white">Loading products...</main>}>
+      <ProductsContent />
+    </Suspense>
   );
 }

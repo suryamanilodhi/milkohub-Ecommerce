@@ -1,35 +1,61 @@
+import cors from "cors";
 import express from "express";
 
-import cors from "cors";
-
-import dotenv from "dotenv";
+import { loadBackendEnv } from "./lib/env";
 import authRoutes from "./routes/auth.routes";
+import adminRoutes from "./routes/admin.routes";
+import notificationRoutes from "./routes/notifications.routes";
+import orderRoutes from "./routes/orders.routes";
+import productRoutes from "./routes/products.routes";
+import vendorRoutes from "./routes/vendor.routes";
 
-dotenv.config();
+loadBackendEnv();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
+const BODY_LIMIT = "40mb";
 
 app.use(cors());
-
-app.use(express.json());
-app.use("/api/auth", authRoutes);
+app.use(express.json({ limit: BODY_LIMIT }));
+app.use(express.urlencoded({ extended: true, limit: BODY_LIMIT }));
 
 app.get("/", (_, res) => {
-
   res.json({
-    message:
-      "MilkoHub Backend Running 🚀",
+    message: "Lactora Backend Running",
   });
-
 });
 
-const PORT =
-  process.env.PORT || 5000;
+app.get("/api/health", (_, res) => {
+  res.json({
+    status: "ok",
+    service: "lactora-api",
+  });
+});
+
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/vendor", vendorRoutes);
+
+app.use(
+  (
+    error: Error & { status?: number; type?: string },
+    _req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    if (error.type === "entity.too.large" || error.status === 413) {
+      return res.status(413).json({
+        message: "Image is too large. Please upload a product image less than 25 MB.",
+      });
+    }
+
+    next(error);
+  }
+);
 
 app.listen(PORT, () => {
-
-  console.log(
-    `Server running on port ${PORT}`
-  );
-
+  console.log(`Server running on port ${PORT}`);
 });

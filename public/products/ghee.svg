@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#11100a"/>
+  <rect x="72" y="78" width="496" height="324" rx="18" fill="#fef3c7"/>
+  <ellipse cx="320" cy="162" rx="104" ry="34" fill="#facc15"/>
+  <rect x="216" y="162" width="208" height="156" fill="#fde68a"/>
+  <ellipse cx="320" cy="318" rx="104" ry="34" fill="#eab308"/>
+  <rect x="244" y="198" width="152" height="72" rx="10" fill="#fffbeb"/>
+  <text x="320" y="244" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#854d0e">GHEE</text>
+  <text x="320" y="374" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#713f12">Pure Desi Ghee</text>
+</svg>

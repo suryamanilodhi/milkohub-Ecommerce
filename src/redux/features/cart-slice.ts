@@ -1,12 +1,16 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-type CartItem = {
+export type CartItem = {
   id: number;
+  vendorId: number;
+  vendorName: string;
   name: string;
   price: number;
   image: string;
   quantity: number;
 };
+
+export type CartProduct = Omit<CartItem, "quantity">;
 
 type CartState = {
   items: CartItem[];
@@ -18,91 +22,51 @@ const initialState: CartState = {
 
 const cartSlice = createSlice({
   name: "cart",
-
   initialState,
-
   reducers: {
-
-    addToCart: (
-      state,
-      action: PayloadAction<CartItem>
-    ) => {
-
+    addToCart: (state, action: PayloadAction<CartProduct>) => {
       const existingItem = state.items.find(
         (item) => item.id === action.payload.id
       );
 
       if (existingItem) {
-
         existingItem.quantity += 1;
-
-      } else {
-
-        state.items.push({
-          ...action.payload,
-          quantity: 1,
-        });
+        return;
       }
 
-      localStorage.setItem(
-        "cart",
-        JSON.stringify(state.items)
-      );
+      state.items.push({
+        ...action.payload,
+        quantity: 1,
+      });
     },
 
-    removeFromCart: (
-      state,
-      action: PayloadAction<number>
-    ) => {
-
-      state.items = state.items.filter(
-        (item) => item.id !== action.payload
-      );
-
-      localStorage.setItem(
-        "cart",
-        JSON.stringify(state.items)
-      );
+    removeFromCart: (state, action: PayloadAction<number>) => {
+      state.items = state.items.filter((item) => item.id !== action.payload);
     },
 
-    increaseQuantity: (
-      state,
-      action: PayloadAction<number>
-    ) => {
-
-      const item = state.items.find(
-        (item) => item.id === action.payload
-      );
+    increaseQuantity: (state, action: PayloadAction<number>) => {
+      const item = state.items.find((item) => item.id === action.payload);
 
       if (item) {
         item.quantity += 1;
       }
-
-      localStorage.setItem(
-        "cart",
-        JSON.stringify(state.items)
-      );
     },
 
-    decreaseQuantity: (
-      state,
-      action: PayloadAction<number>
-    ) => {
-
-      const item = state.items.find(
-        (item) => item.id === action.payload
-      );
+    decreaseQuantity: (state, action: PayloadAction<number>) => {
+      const item = state.items.find((item) => item.id === action.payload);
 
       if (item && item.quantity > 1) {
         item.quantity -= 1;
       }
-
-      localStorage.setItem(
-        "cart",
-        JSON.stringify(state.items)
-      );
     },
 
+    hydrateCart: (state, action: PayloadAction<CartItem[]>) => {
+      state.items = action.payload;
+    },
+
+    clearCart: (state) => {
+      state.items = [];
+    },
   },
 });
 
@@ -111,6 +75,8 @@ export const {
   removeFromCart,
   increaseQuantity,
   decreaseQuantity,
+  hydrateCart,
+  clearCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

@@ -4,17 +4,20 @@ export default function Testimonials() {
 
     {
       name: "Aman Sharma",
-      text: "Best dairy ecommerce platform I have used.",
+      role: "Morning milk customer",
+      text: "The product pages are clear, checkout is simple, and the delivery updates make ordering dairy feel dependable.",
     },
 
     {
       name: "Priya Verma",
-      text: "Fresh products and super fast delivery.",
+      role: "Home baker",
+      text: "I can compare paneer, curd, and ghee from different sellers without calling every local shop.",
     },
 
     {
       name: "Rohit Patel",
-      text: "UI feels premium and products are amazing.",
+      role: "Dairy vendor",
+      text: "The vendor dashboard gives me a practical place to upload products, track orders, and grow beyond walk-in customers.",
     },
 
   ];
@@ -43,12 +46,12 @@ export default function Testimonials() {
 
           <div
             key={review.name}
-            className="rounded-3xl border border-white/10 bg-zinc-900 p-8"
+            className="rounded-lg border border-white/10 bg-zinc-900 p-8"
           >
 
             <p className="leading-relaxed text-zinc-300">
 
-              "{review.text}"
+              &ldquo;{review.text}&rdquo;
 
             </p>
 
@@ -59,6 +62,7 @@ export default function Testimonials() {
                 {review.name}
 
               </h3>
+              <p className="mt-1 text-sm text-zinc-500">{review.role}</p>
 
             </div>
 
